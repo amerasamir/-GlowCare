@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth loading">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowCare | Luxury Wellness</title>
+
+    <!-- Favicon (Transparent Background) -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%23bf8c8c' d='M197.58,129.06l-51.61-19-19-51.65a15.92,15.92,0,0,0-29.88,0L78.07,110l-51.65,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0l19-51.61,51.65-19a15.92,15.92,0,0,0,0-29.88ZM140.39,163a15.87,15.87,0,0,0-9.43,9.43l-19,51.46L93,172.39A15.87,15.87,0,0,0,83.61,163l-51.46-19L83.61,125a15.87,15.87,0,0,0,9.43-9.43L112,64.12,131,115.58A15.87,15.87,0,0,0,140.39,125l51.46,19ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z'/%3E%3C/svg%3E">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Config for Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            DEFAULT: '#bf8c8c',
+                            50: '#f7f2f2',
+                            100: '#efe5e5',
+                            200: '#d9c5c9',
+                            300: '#cba5a5',
+                            400: '#bf8c8c',
+                            500: '#a67272',
+                            600: '#8c5a5a',
+                            700: '#734545',
+                            800: '#593232',
+                        },
+                        rose: {
+                            DEFAULT: '#d9c5c9',
+                            50: '#fbf9f9',
+                            100: '#f5f0f0',
+                            200: '#eae0e0',
+                            300: '#d9c5c9',
+                            400: '#cca9a9',
+                            500: '#bf8c8c',
+                            600: '#a67272',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="antialiased min-h-screen relative text-slate-800 dark:text-slate-100">
+
+    <!-- Dynamic Mesh Background -->
+    <div class="mesh-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-6 px-4 md:px-12 transition-all duration-300">
+        <div class="glass-heavy rounded-2xl px-6 py-4 flex justify-between items-center max-w-7xl mx-auto nav-float">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold tracking-tighter flex items-center gap-2 group">
+                <i class="ph-fill ph-sparkle text-sage-600 dark:text-sage-300 group-hover:rotate-12 transition"></i>
+                <span class="text-sage-800 dark:text-white">Glow<span
+                        class="text-rose-400 font-light">Care</span></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 font-medium text-sm">
+                <a href="#home" class="hover:text-rose-400 transition" data-i18n="home">Home</a>
+                <a href="#services" class="hover:text-rose-400 transition" data-i18n="services">Services</a>
+                <a href="#medical" class="hover:text-rose-400 transition" data-i18n="medical">Medical Tips</a>
+                <a href="#contact" class="hover:text-rose-400 transition" data-i18n="contact">Contact</a>
+                <button id="calculator-btn" class="hover:text-rose-400 transition"
+                    data-i18n="calculator">Calculator</button>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-4">
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-black/5 transition">
+                    <i class="ph ph-moon text-xl"></i>
+                </button>
+                <button id="lang-toggle"
+                    class="px-3 py-1 rounded-full border border-sage-400 text-xs font-bold hover:bg-sage-400 hover:text-white transition">AR</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home"
+        class="min-h-screen flex items-center justify-center pt-40 pb-20 px-8 md:px-20 relative overflow-hidden">
+        <div class="container mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="z-10 text-center md:text-start md:pl-10 lg:pl-24" data-aos="fade-up" data-aos-duration="1000">
+                <span
+                    class="inline-block py-1 px-3 rounded-full glass text-sage-700 dark:text-sage-200 text-xs tracking-widest mb-4 uppercase font-bold border-l-4 border-rose-300"
+                    data-i18n="newCollection">New
+                    Collection 2024</span>
+                <h1 class="text-6xl md:text-8xl font-bold leading-tight mb-6" data-i18n="heroTitle">
+                    Radiance from <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-sage-500 to-rose-400">Within</span>
+                </h1>
+                <p class="text-lg md:text-xl opacity-80 mb-8 max-w-lg mx-auto md:mx-0 leading-relaxed font-light"
+                    data-i18n="heroSubtitle">
+                    Experience ultra-modern wellness with our curated treatments. Natural, airy, and designed for you.
+                </p>
+                <div class="flex gap-4 justify-center md:justify-start">
+                    <a href="#services"
+                        class="px-8 py-4 bg-sage-600 text-white rounded-full hover:bg-sage-700 transition shadow-xl hover:shadow-sage-500/40 flex items-center gap-2 transform hover:-translate-y-1">
+                        <span data-i18n="explore">Explore Services</span>
+                        <i class="ph ph-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative flex justify-center" data-aos="zoom-in" data-aos-duration="1200" data-aos-delay="200">
+                <!-- Liquid Image Blob -->
+                <div
+                    class="liquid-shape w-[350px] h-[350px] md:w-[550px] md:h-[550px] relative z-10 border-4 border-white/20">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        alt="Spa Wellness" class="w-full h-full object-cover">
+                </div>
+                <!-- Decorative Blur behind -->
+                <div class="absolute inset-0 bg-rose-300 blur-3xl opacity-20 rounded-full transform scale-110 -z-0">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-4">
+        <div class="container mx-auto">
+            <div class="text-center mb-24" data-aos="fade-up">
+                <h2 class="text-5xl font-bold mb-4" data-i18n="services">Services</h2>
+                <div class="h-1 w-24 bg-rose-400 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Service 1: Spa -->
+                <div class="group service-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="liquid-shape w-full h-72 mb-6 relative">
+                        <img src="moroccan-bath.jpg" alt="Spa" class="w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-500">
+                        </div>
+                    </div>
+                    <div class="text-center p-6 glass rounded-2xl hover:bg-white/40 transition-colors">
+                        <h3 class="text-xl font-bold mb-2" data-i18n="spa">Luxury Spa</h3>
+                        <p class="text-sm opacity-70 mb-4 h-10 overflow-hidden" data-i18n="spaDesc">Rejuvenate your body
+                            with our signature herbal treatments.</p>
+                        <span class="text-sage-600 dark:text-sage-300 font-bold text-lg">2500 EGP</span>
+                    </div>
+                </div>
+
+                <!-- Service 2: Facial -->
+                <div class="group service-card lg:mt-12" data-aos="fade-up" data-aos-delay="100">
+                    <div class="liquid-shape w-full h-72 mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80"
+                            alt="Facial" class="w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-500">
+                        </div>
+                    </div>
+                    <div class="text-center p-6 glass rounded-2xl hover:bg-white/40 transition-colors">
+                        <h3 class="text-xl font-bold mb-2" data-i18n="facial">Glass Facial</h3>
+                        <p class="text-sm opacity-70 mb-4 h-10 overflow-hidden" data-i18n="facialDesc">Achieve that
+                            crystal clear skin with our advanced hydration.</p>
+                        <span class="text-sage-600 dark:text-sage-300 font-bold text-lg">3000 EGP</span>
+                    </div>
+                </div>
+
+                <!-- Service 3: Massage -->
+                <div class="group service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="liquid-shape w-full h-72 mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=600&q=80"
+                            alt="Massage" class="w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-500">
+                        </div>
+                    </div>
+                    <div class="text-center p-6 glass rounded-2xl hover:bg-white/40 transition-colors">
+                        <h3 class="text-xl font-bold mb-2" data-i18n="massage">Deep Relief</h3>
+                        <p class="text-sm opacity-70 mb-4 h-10 overflow-hidden" data-i18n="massageDesc">Tension melting
+                            massage with essential oils.</p>
+                        <span class="text-sage-600 dark:text-sage-300 font-bold text-lg">2000 EGP</span>
+                    </div>
+                </div>
+
+                <!-- Service 4: Makeup -->
+                <div class="group service-card lg:mt-12" data-aos="fade-up" data-aos-delay="300">
+                    <div class="liquid-shape w-full h-72 mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=600&q=80"
+                            alt="Makeup" class="w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-500">
+                        </div>
+                    </div>
+                    <div class="text-center p-6 glass rounded-2xl hover:bg-white/40 transition-colors">
+                        <h3 class="text-xl font-bold mb-2" data-i18n="makeup">Soft Glam</h3>
+                        <p class="text-sm opacity-70 mb-4 h-10 overflow-hidden" data-i18n="makeupDesc">Event-ready
+                            makeup that highlights your natural beauty.</p>
+                        <span class="text-sage-600 dark:text-sage-300 font-bold text-lg">3500 EGP</span>
+                    </div>
+                </div>
+
+                <!-- Service 5: Laser -->
+                <div class="group service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="liquid-shape w-full h-72 mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80"
+                            alt="Laser" class="w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-500">
+                        </div>
+                    </div>
+                    <div class="text-center p-6 glass rounded-2xl hover:bg-white/40 transition-colors">
+                        <h3 class="text-xl font-bold mb-2" data-i18n="laser">Laser Removal</h3>
+                        <p class="text-sm opacity-70 mb-4 h-10 overflow-hidden" data-i18n="laserDesc">Full body laser
+                            hair removal sessions.</p>
+                        <span class="text-sage-600 dark:text-sage-300 font-bold text-lg">4500 EGP</span>
+                    </div>
+                </div>
+
+                <!-- Service 6: Bath -->
+                <div class="group service-card lg:mt-12" data-aos="fade-up" data-aos-delay="500">
+                    <div class="liquid-shape w-full h-72 mb-6 relative">
+                        <img src="moroccan-bath.jpg" alt="Bath" class="w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-500">
+                        </div>
+                    </div>
+                    <div class="text-center p-6 glass rounded-2xl hover:bg-white/40 transition-colors">
+                        <h3 class="text-xl font-bold mb-2" data-i18n="bath">Moroccan Bath</h3>
+                        <p class="text-sm opacity-70 mb-4 h-10 overflow-hidden" data-i18n="bathDesc">Traditional
+                            detailed cleaning and relaxation.</p>
+                        <span class="text-sage-600 dark:text-sage-300 font-bold text-lg">1800 EGP</span>
+                    </div>
+                </div>
+
+                <!-- Service 7: Bridal -->
+                <div class="group service-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="liquid-shape w-full h-72 mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=600&q=80"
+                            alt="Bridal" class="w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-500">
+                        </div>
+                    </div>
+                    <div class="text-center p-6 glass rounded-2xl hover:bg-white/40 transition-colors">
+                        <h3 class="text-xl font-bold mb-2" data-i18n="bridal">Bridal Package</h3>
+                        <p class="text-sm opacity-70 mb-4 h-10 overflow-hidden" data-i18n="bridalDesc">Complete 3-day
+                            glow program.</p>
+                        <span class="text-sage-600 dark:text-sage-300 font-bold text-lg">15000 EGP</span>
+                    </div>
+                </div>
+
+                <!-- Service 8: Aromatherapy -->
+                <div class="group service-card lg:mt-12" data-aos="fade-up" data-aos-delay="700">
+                    <div class="liquid-shape w-full h-72 mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80"
+                            alt="Aromatherapy" class="w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-500">
+                        </div>
+                    </div>
+                    <div class="text-center p-6 glass rounded-2xl hover:bg-white/40 transition-colors">
+                        <h3 class="text-xl font-bold mb-2" data-i18n="aroma">Aromatherapy</h3>
+                        <p class="text-sm opacity-70 mb-4 h-10 overflow-hidden" data-i18n="aromaDesc">Essential oil
+                            therapy for balance.</p>
+                        <span class="text-sage-600 dark:text-sage-300 font-bold text-lg">900 EGP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Section -->
+    <section id="medical" class="py-24 px-4 bg-sage-50/50 dark:bg-black/20">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <h2 class="text-5xl font-bold mb-8" data-i18n="medTitle">Medical Insights</h2>
+                    <div class="space-y-6">
+                        <div
+                            class="glass p-8 rounded-2xl flex items-start gap-6 hover:translate-x-2 transition cursor-default group">
+                            <div
+                                class="bg-rose-100 dark:bg-rose-900/30 p-4 rounded-full text-rose-500 group-hover:bg-rose-400 group-hover:text-white transition">
+                                <i class="ph-fill ph-drop text-3xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2" data-i18n="tip1Title">Hydration is Key</h4>
+                                <p class="opacity-70" data-i18n="tip1Desc">Drinking glass of water before treatments
+                                    boosts skin elasticity.</p>
+                            </div>
+                        </div>
+                        <div
+                            class="glass p-8 rounded-2xl flex items-start gap-6 hover:translate-x-2 transition cursor-default group">
+                            <div
+                                class="bg-sage-100 dark:bg-sage-900/30 p-4 rounded-full text-sage-600 group-hover:bg-sage-600 group-hover:text-white transition">
+                                <i class="ph-fill ph-sun text-3xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2" data-i18n="tip2Title">Sun Protection</h4>
+                                <p class="opacity-70" data-i18n="tip2Desc">Always apply SPF 50+ after facial treatments
+                                    to prevent damage.</p>
+                            </div>
+                        </div>
+                        <div
+                            class="glass p-8 rounded-2xl flex items-start gap-6 hover:translate-x-2 transition cursor-default group">
+                            <div
+                                class="bg-purple-100 dark:bg-purple-900/30 p-4 rounded-full text-purple-500 group-hover:bg-purple-500 group-hover:text-white transition">
+                                <i class="ph-fill ph-sparkle text-3xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2" data-i18n="tip3Title">Post-Care Routine</h4>
+                                <p class="opacity-70" data-i18n="tip3Desc">Moisturize twice daily to maintain the 'Glass
+                                    Skin' effect.</p>
+                            </div>
+                        </div>
+                        <div
+                            class="glass p-8 rounded-2xl flex items-start gap-6 hover:translate-x-2 transition cursor-default group">
+                            <div
+                                class="bg-green-100 dark:bg-green-900/30 p-4 rounded-full text-green-500 group-hover:bg-green-500 group-hover:text-white transition">
+                                <i class="ph-fill ph-carrot text-3xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2" data-i18n="tip4Title">Healthy Diet</h4>
+                                <p class="opacity-70" data-i18n="tip4Desc">Antioxidant-rich foods like berries promote
+                                    natural skin glow.</p>
+                            </div>
+                        </div>
+                        <div
+                            class="glass p-8 rounded-2xl flex items-start gap-6 hover:translate-x-2 transition cursor-default group">
+                            <div
+                                class="bg-blue-100 dark:bg-blue-900/30 p-4 rounded-full text-blue-500 group-hover:bg-blue-500 group-hover:text-white transition">
+                                <i class="ph-fill ph-moon-stars text-3xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2" data-i18n="tip5Title">Beauty Sleep</h4>
+                                <p class="opacity-70" data-i18n="tip5Desc">7-9 hours of sleep reduces cortisol and
+                                    prevents skin aging.</p>
+                            </div>
+                        </div>
+                        <div
+                            class="glass p-8 rounded-2xl flex items-start gap-6 hover:translate-x-2 transition cursor-default group">
+                            <div
+                                class="bg-orange-100 dark:bg-orange-900/30 p-4 rounded-full text-orange-500 group-hover:bg-orange-500 group-hover:text-white transition">
+                                <i class="ph-fill ph-pill text-3xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2" data-i18n="tip6Title">Vitamin Boost</h4>
+                                <p class="opacity-70" data-i18n="tip6Desc">Vitamin C serum helps brighten dark spots and
+                                    even skin tone.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative" data-aos="fade-left">
+                    <div class="liquid-shape w-full h-[500px] relative z-10 border-4 border-white/20">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80"
+                            alt="Medical Wellness" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-5xl font-bold mb-16 text-center" data-i18n="contactTitle">Visit Our Center</h2>
+            <div class="glass-heavy rounded-3xl overflow-hidden grid md:grid-cols-2 shadow-2xl" data-aos="zoom-in-up">
+                <!-- Info -->
+                <div class="p-16 flex flex-col justify-center relative overflow-hidden">
+                    <div class="absolute -top-20 -left-20 w-64 h-64 bg-rose-400 rounded-full blur-[100px] opacity-20">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="mb-10">
+                            <h3 class="text-3xl font-bold mb-8" data-i18n="contactUs">Contact Us</h3>
+                            <p class="flex items-center gap-4 mb-6 opacity-80 text-lg">
+                                <span class="p-2 bg-sage-100 dark:bg-sage-800 rounded-full"><i
+                                        class="ph-fill ph-map-pin text-rose-400 text-xl"></i></span>
+                                <span data-i18n="address">New Cairo, 5th Settlement, Cairo, Egypt</span>
+                            </p>
+                            <p class="flex items-center gap-4 mb-6 opacity-80 text-lg">
+                                <span class="p-2 bg-sage-100 dark:bg-sage-800 rounded-full"><i
+                                        class="ph-fill ph-phone text-sage-600 text-xl"></i></span>
+                                <span data-i18n="phone">+20 123 456 7890</span>
+                            </p>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#"
+                                class="p-4 bg-sage-600 text-white rounded-full hover:bg-sage-700 transition transform hover:scale-110 shadow-lg"><i
+                                    class="ph-fill ph-instagram-logo text-xl"></i></a>
+                            <a href="#"
+                                class="p-4 bg-sage-600 text-white rounded-full hover:bg-sage-700 transition transform hover:scale-110 shadow-lg"><i
+                                    class="ph-fill ph-facebook-logo text-xl"></i></a>
+                            <a href="#"
+                                class="p-4 bg-sage-600 text-white rounded-full hover:bg-sage-700 transition transform hover:scale-110 shadow-lg"><i
+                                    class="ph-fill ph-whatsapp-logo text-xl"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Map -->
+                <div class="h-[500px] md:h-auto bg-gray-200">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d110502.60389552702!2d31.51327863558319!3d30.059618470295325!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583c1380cba7ef%3A0xd541260e9e0697ad!2sNew%20Cairo%201%2C%20Cairo%20Governorate!5e0!3m2!1sen!2seg!4v1706430000000!5m2!1sen!2seg"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        class="grayscale hover:grayscale-0 transition duration-700">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Modal -->
+    <div id="calculator-modal"
+        class="fixed inset-0 z-[100] hidden transition-opacity duration-300 opacity-0 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-md" id="close-modal-bg"></div>
+        <div
+            class="glass-heavy rounded-3xl w-full max-w-lg relative z-10 p-8 transform scale-95 transition-transform duration-300">
+            <button id="close-modal" class="absolute top-4 right-4 p-2 hover:bg-white/20 rounded-full transition">
+                <i class="ph ph-x text-xl"></i>
+            </button>
+
+            <h3 class="text-2xl font-bold mb-6 text-center" data-i18n="calcTitle">Estimate Your Glow</h3>
+
+            <!-- Items List -->
+            <div id="service-list" class="max-h-[300px] overflow-y-auto mb-6 pr-2 custom-scrollbar">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Total -->
+            <div class="border-t border-white/20 pt-4 flex justify-between items-center text-xl font-bold">
+                <span data-i18n="total">Total Estimate:</span>
+                <span id="total-price" class="text-sage-600 dark:text-sage-300">0 EGP</span>
+            </div>
+
+            <button
+                class="w-full mt-6 py-3 bg-rose-400 text-white rounded-xl hover:bg-rose-500 transition shadow-lg text-lg font-medium"
+                data-i18n="contact">
+                Contact Us to Book
+            </button>
+        </div>
+    </div>
+
+    <!-- Mega Footer -->
+    <footer class="glass mt-12 py-16 text-sm relative overflow-hidden">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 text-center md:text-start">
+
+            <!-- Brand -->
+            <div>
+                <a href="#"
+                    class="text-3xl font-bold tracking-tighter flex items-center justify-center md:justify-start gap-2 mb-4">
+                    <i class="ph-fill ph-sparkle text-sage-600 dark:text-sage-300"></i>
+                    <span class="text-sage-800 dark:text-white">Glow<span
+                            class="text-rose-400 font-light">Care</span></span>
+                </a>
+                <p class="opacity-70 leading-relaxed" data-i18n="aboutDesc">GlowCare offers premium wellness services
+                    combining modern science with nature.</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="font-bold text-lg mb-4 text-sage-800 dark:text-sage-200" data-i18n="quickLinks">Quick Links
+                </h4>
+                <ul class="space-y-2 opacity-70">
+                    <li><a href="#home" class="hover:text-rose-400 transition" data-i18n="home">Home</a></li>
+                    <li><a href="#services" class="hover:text-rose-400 transition" data-i18n="services">Services</a>
+                    </li>
+                    <li><a href="#medical" class="hover:text-rose-400 transition" data-i18n="medical">Medical Tips</a>
+                    </li>
+                    <li><a href="#contact" class="hover:text-rose-400 transition" data-i18n="contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div>
+                <h4 class="font-bold text-lg mb-4 text-sage-800 dark:text-sage-200" data-i18n="services">Services</h4>
+                <ul class="space-y-2 opacity-70">
+                    <li><a href="#" class="hover:text-rose-400 transition" data-i18n="spa">Luxury Spa</a></li>
+                    <li><a href="#" class="hover:text-rose-400 transition" data-i18n="facial">Glass Facial</a></li>
+                    <li><a href="#" class="hover:text-rose-400 transition" data-i18n="laser">Laser Removal</a></li>
+                    <li><a href="#" class="hover:text-rose-400 transition" data-i18n="bridal">Bridal Package</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div>
+                <h4 class="font-bold text-lg mb-4 text-sage-800 dark:text-sage-200" data-i18n="newsletter">Newsletter
+                </h4>
+                <p class="opacity-70 mb-4" data-i18n="newsletterDesc">Subscribe for latest beauty tips.</p>
+                <form class="flex flex-col gap-2">
+                    <input type="email" placeholder="Email Address"
+                        class="w-full px-4 py-2 rounded-lg glass bg-white/50 border-none focus:ring-2 focus:ring-rose-400 outline-none">
+                    <button
+                        class="w-full py-2 bg-sage-600 text-white rounded-lg hover:bg-sage-700 transition font-medium"
+                        data-i18n="subscribe">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="border-t border-black/10 dark:border-white/10 mt-12 pt-8 text-center opacity-50">
+            <p data-i18n="footerText">© 2024 GlowCare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- App Script -->
+    <script src="script.js"></script>
+
+    <!-- AOS Init -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+
+    <!-- Modal Close Overlay Script -->
+    <script>
+        document.getElementById('close-modal-bg').addEventListener('click', () => {
+            document.getElementById('close-modal').click();
+        });
+    </script>
+</body>
+
+</html>
